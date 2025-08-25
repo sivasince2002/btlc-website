@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Beyond The Limit Creations</title>
+  <meta name="description" content="Beyond The Limit Creations — Official site." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <img src="assets/logo.png" alt="BTLC Logo" class="logo" />
+      <h1>Beyond The Limit Creations</h1>
+    </div>
+    <nav class="nav">
+      <a href="#films">Films</a>
+      <a href="#about">About</a>
+      <button id="openAdmin" class="btn">Admin</button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <h2>Welcome</h2>
+      <p class="lead">Official BTLC website. Admin area is protected with Firebase Authentication.</p>
+      <div class="cta">
+        <a href="#films" class="btn btn-primary">Explore Films</a>
+      </div>
+    </section>
+
+    <section id="films" class="section">
+      <h3>Featured Films</h3>
+      <ul class="cards">
+        <li class="card">
+          <strong>My Son Is Gay</strong>
+          <button class="btn btn-ghost" data-action="playTrailer" data-trailer="https://www.youtube.com/embed/rRulPeTp-4E?autoplay=1">▶ Trailer</button>
+        </li>
+        <li class="card">
+          <strong>N4</strong>
+          <button class="btn btn-ghost" data-action="playTrailer" data-trailer="https://www.youtube.com/embed/ScMzIvxBSi4?autoplay=1">▶ Trailer</button>
+        </li>
+      </ul>
+    </section>
+
+    <section id="about" class="section alt">
+      <h3>About</h3>
+      <p>Beyond The Limit Creations focuses on powerful, conversation‑starting cinema.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <small>© 2025 BTLC</small>
+  </footer>
+
+  <!-- Trailer Modal -->
+  <dialog id="trailerModal" class="modal">
+    <div class="modal-body">
+      <button class="modal-close" data-close>✕</button>
+      <div class="video-wrap">
+        <iframe id="trailerFrame" title="Trailer" allow="autoplay; encrypted-media" allowfullscreen referrerpolicy="no-referrer"></iframe>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Admin Login -->
+  <dialog id="adminLogin" class="modal" aria-labelledby="adminLoginTitle">
+    <div class="modal-body small">
+      <button class="modal-close" data-close>✕</button>
+      <h3 id="adminLoginTitle" class="modal-title">Admin Login</h3>
+      <div id="authNotice" class="notice"></div>
+      <form id="loginForm" class="form-grid">
+        <label>Email <input type="email" id="email" autocomplete="username" required /></label>
+        <label>Password <input type="password" id="password" autocomplete="current-password" required /></label>
+        <button class="btn btn-primary" type="submit">Sign in</button>
+        <div id="loginError" class="error hidden" role="alert"></div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Admin Dashboard -->
+  <dialog id="adminDash" class="modal wide" aria-labelledby="adminTitle">
+    <div class="modal-body">
+      <button class="modal-close" data-action="logout" title="Log out">🚪</button>
+      <h3 id="adminTitle" class="modal-title">BTLC Admin Dashboard</h3>
+      <div class="dashboard">
+        <aside class="dash-nav">
+          <button class="dash-tab active" data-tab="overview">📊 Overview</button>
+          <button class="dash-tab" data-tab="content">📝 Content</button>
+        </aside>
+        <section class="dash-panels">
+          <div class="panel active" id="tab-overview">
+            <div class="stat">Visitors: <strong id="statVisitors">0</strong></div>
+          </div>
+          <div class="panel" id="tab-content">
+            <label>Homepage intro
+              <textarea id="homeIntro" rows="4" placeholder="Edit hero lead text..."></textarea>
+            </label>
+            <button class="btn btn-secondary" data-action="saveContent">Save</button>
+            <div class="tiny muted" id="contentSaved"></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
